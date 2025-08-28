@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+:root {
+  --background: #171717;
+  --foreground: #ffffff;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.text-shadow {
+    -webkit-text-stroke: 1px #111111;
+    paint-order: stroke fill;
+}
+
+.scroll-custom {
+    scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+    width: 2px;
+    height: 2px;
+}
+
+::-webkit-scrollbar-track {
+    background: #111111;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #171717;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #222222;
+}

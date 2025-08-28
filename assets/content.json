@@ -1,0 +1,16 @@
+{
+  "home": {
+    "title": "ArtEngine – A Modern 2D Game Engine for Developers",
+    "description": "ArtEngine is a versatile 2D game engine designed for advanced developers who demand flexibility, performance, and full creative control. Built in Kotlin, it combines modern programming techniques with classic game development solutions, making it ideal for indie projects, rapid prototyping, and even larger-scale 2D games.",
+    "end": "Whether you're prototyping an idea or building a polished 2D masterpiece, ArtEngine provides the foundation without limiting your creativity.",
+    "features": {
+      "title": "Key features",
+      "list": [
+        "Developer-Focused – Tailored for coders who want granular control over game mechanics and architecture.",
+        "Easy Integration – Streamlined classes and modules ensure seamless implementation into your project.",
+        "Extensible & Modular – Modify or expand core functionalities to fit your game’s unique requirements.",
+        "Optimized Performance – Engineered for smooth performance across platforms, even with high scene complexity."
+      ]
+    }
+  }
+}
