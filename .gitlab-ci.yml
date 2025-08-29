@@ -7,4 +7,4 @@ create-pages:
   before_script:
     - npm i --legacy-peer-deps
   script:
-    - npm build
+    - npm run build
