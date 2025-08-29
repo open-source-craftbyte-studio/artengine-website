@@ -1,14 +1,15 @@
 import React from "react";
 import type { Metadata } from "next";
 import { Press_Start_2P } from "next/font/google"
-import "./globals.css";
 import Sidebar from "@/components/Sidebar";
-const pressStart2P = Press_Start_2P({ weight: "400" })
+import "./globals.css";
 
 export const metadata: Metadata = {
   title: "ArtEngine",
   description: "Lightweight 2D game engine",
 };
+
+const pressStart2P = Press_Start_2P({ weight: "400" })
 
 export default function RootLayout({
   children,
@@ -17,59 +18,99 @@ export default function RootLayout({
 }>) {
   const navItems = [
     {
-      name: 'Dashboard',
-      path: '/dashboard',
-      icon: '🏠',
+      name: "Introduction",
+      children: [
+        { name: "About", path: "/" },
+        { name: "Why Choose This Engine", path: "/" },
+        { name: "Comparison", path: "/" }
+      ]
     },
     {
-      name: 'Products',
-      icon: '🛒',
+      name: "Getting Started",
       children: [
         {
-          name: 'All Products',
-          path: '/products',
-        },
-        {
-          name: 'Categories',
-          path: '/categories',
-        },
-        {
-          name: 'Inventory',
-          icon: '📦',
+          name: "Installation",
           children: [
-            {
-              name: 'Stock Levels',
-              path: '/inventory/stock',
-            },
-            {
-              name: 'Warehouses',
-              path: '/inventory/warehouses',
-            },
-          ],
+            { name: "System Requirements", path: "/" },
+            { name: "Project Setup", path: "/" }
+          ]
         },
-      ],
+        {
+          name: "Quick Start",
+          children: [
+            { name: "Creating a Scene", path: "/" },
+            { name: "Adding Objects", path: "/" }
+          ]
+        }
+      ]
     },
     {
-      name: 'Customers',
-      path: '/customers',
-      icon: '👥',
+      name: "Tutorials",
+      children: [
+        {
+          name: "Animation",
+          children: [
+            { name: "Keyframes", path: "/" },
+            { name: "Sprite Sheets", path: "" }
+          ]
+        },
+        {
+          name: "Collisions",
+          children: [
+            { name: "Rectangle-Based", path: "/" },
+            { name: "Pixel-Perfect", path: "/" }
+          ]
+        }
+      ]
     },
     {
-      name: 'Settings',
-      path: '/settings',
-      icon: '⚙️',
+      name: "API Reference",
+      children: [
+        {
+          name: "Core Classes",
+          children: [
+            { name: "Scene", path: "/" },
+            { name: "GameObject", path: "/" }
+          ]
+        },
+        {
+          name: "Systems",
+          children: [
+            { name: "Rendering", path: "/" },
+            { name: "Physics", path: "/" }
+          ]
+        }
+      ]
     },
+    {
+      name: "Advanced",
+      children: [
+        { name: "Shaders", path: "/" },
+        {
+          name: "Optimization",
+          children: [
+            { name: "Object Pooling", path: "/" },
+            { name: "Batch Rendering", path: "/" }
+          ]
+        }
+      ]
+    },
+    {
+      name: "Support",
+      children: [
+        { name: "FAQ", path: "/" },
+        { name: "Report Bugs", path: "/" },
+        { name: "Roadmap", path: "/" }
+      ]
+    }
   ];
 
   return (
     <html lang="en">
       <body className={`${pressStart2P.className} antialiased`}>
         <div className="flex">
-          <Sidebar
-            logo={<h1 className="text-xl font-bold">MyLogo</h1>}
-            navItems={navItems}
-          />
-          <div>{children}</div>
+          <Sidebar navItems={navItems}/>
+          <main className="p-4">{children}</main>
         </div>
       </body>
     </html>

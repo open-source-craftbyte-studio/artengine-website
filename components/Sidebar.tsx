@@ -1,26 +1,25 @@
 "use client";
 
 import Link from 'next/link';
+import Image from "next/image";
 import { useState } from 'react';
 
 interface NavItem {
   name: string;
   path?: string;
-  icon?: React.ReactNode;
   children?: NavItem[];
 }
 
 interface SidebarProps {
-  logo: React.ReactNode;
   navItems: NavItem[];
 }
 
-const Sidebar = ({ logo, navItems }: SidebarProps) => {
+const Sidebar = ({ navItems }: SidebarProps) => {
   return (
-    <div className="h-screen w-64 fixed left-0 top-0 bg-gray-800 text-white flex flex-col">
-      {/* Logo section */}
-      <div className="p-4 border-b border-gray-700">
-        {logo}
+    <div className="h-screen w-70 left-0 top-0 bg-[#111111] text-white flex flex-col scroll-custom">
+      <div className="p-4 border-b border-[#171717] flex justify-center items-center pr-10">
+        <Image src="/logo.png" alt="ArtEngine" width={100} height={100} />
+        <div className="flex text-[19px] ml-[-40px] mt-10 text-shadow">ArtEngine</div>
       </div>
 
       <nav className="flex-1 overflow-y-auto">
@@ -45,41 +44,29 @@ const NavItemComponent = ({ item, level }: { item: NavItem; level: number }) => 
   };
 
   return (
-    <li className="relative">
+    <li className="relative ">
       {item.path ? (
         <Link href={item.path}>
           <div
-            className={`flex items-center px-4 py-3 hover:bg-gray-700 transition-colors cursor-pointer`}
-            style={{ paddingLeft: `${level * 16 + 16}px` }}
+            className={`flex items-center px-4 py-3 hover:bg-[#171717] transition-colors cursor-pointer text-[12px]`}
+            style={{ paddingLeft: `${level * 16 + 32}px` }}
             onClick={toggleOpen}
           >
-            {item.icon && <span className="mr-3">{item.icon}</span>}
-            <span>{item.name}</span>
-            {hasChildren && (
-              <span className="ml-auto transition-transform">
-                {isOpen ? '▼' : '▶'}
-              </span>
-            )}
+            {item.name}
           </div>
         </Link>
       ) : (
         <div
-          className={`flex items-center px-4 py-3 hover:bg-gray-700 transition-colors cursor-pointer`}
-          style={{ paddingLeft: `${level * 16 + 16}px` }}
+          className={`flex items-center px-4 py-3 hover:bg-[#171717] transition-colors cursor-pointer text-[12px]`}
+          style={{ paddingLeft: `${level * 16 + 32}px` }}
           onClick={toggleOpen}
         >
-          {item.icon && <span className="mr-3">{item.icon}</span>}
-          <span>{item.name}</span>
-          {hasChildren && (
-            <span className="ml-auto transition-transform">
-              {isOpen ? '▼' : '▶'}
-            </span>
-          )}
+          {item.name}
         </div>
       )}
 
       {hasChildren && isOpen && (
-        <ul className="bg-gray-800">
+        <ul className="bg-[#17171790]">
           {item.children!.map((child, index) => (
             <NavItemComponent key={index} item={child} level={level + 1} />
           ))}
