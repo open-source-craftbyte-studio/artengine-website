@@ -1,6 +1,6 @@
 "use client";
 
-import {useEffect, useState} from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -21,7 +21,7 @@ const navItems = [
       {
         name: "Installation",
         children: [
-          { name: "System Requirements", path: "/test" },
+          { name: "System Requirements", path: "/about" },
           { name: "Project Setup", path: "/" }
         ]
       },
