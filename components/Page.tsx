@@ -11,9 +11,9 @@ const Page = ({ children }: { children: ReactNode }) => {
     <AnimatePresence mode="wait" initial={false}>
       <motion.div
         key={pathname}
-        initial={{ opacity: 0, y: 100 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
+        initial={{ opacity: 0, y: 250 }}
+        animate={{ opacity: 1, y: 0}}
+        transition={{ duration: 0.4 }}
       >
         {children}
       </motion.div>
