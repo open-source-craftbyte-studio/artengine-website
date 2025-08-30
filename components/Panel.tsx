@@ -12,19 +12,21 @@ import Sidebar from "@/components/Sidebar";
 import { useTheme } from "next-themes";
 
 const Panel = () => {
-  const [state, setState] = useState(true);
+  const [showSidebar, setShowSidebar] = useState(true);
   const { theme, setTheme } = useTheme();
 
   return <>
     <div className="bg-[var(--lighter)] dark:bg-[var(--darker)] flex justify-center items-center fixed top-0 w-full gap-5 pr-4">
-      <button className="hover:bg-[var(--light)] dark:hover:bg-[var(--dark)] h-10 flex w-80 justify-center items-center text-3xl cursor-pointer" onClick={() => setState(!state)}>
+      <button suppressHydrationWarning className="hover:bg-[var(--light)] dark:hover:bg-[var(--dark)] h-10 flex w-20 md:w-80 justify-center items-center text-3xl cursor-pointer" onClick={() => setShowSidebar(!showSidebar)}>
         <Menu fontSize="inherit" />
       </button>
       <div className="flex justify-center items-center">
-        <Image src="/icon.png" alt="ArtEngine" width={30} height={30} />
+        <Image src="/icon.png" alt="ArtEngine" className="min-h-full" width={30} height={30} />
       </div>
       <div className="flex-1"/>
-      <SearchInput />
+      <div className="hidden md:flex justify-center items-center">
+        <SearchInput />
+      </div>
       <div className="border-[var(--light-accent)] dark:border-[var(--dark-accent)] flex gap-2 border-x-1 px-4 h-[22px]">
         <a
           href="https://gitlab.com/radziuDev"
@@ -48,7 +50,9 @@ const Panel = () => {
         <span className="block dark:hidden"><MoonIcon fontSize="inherit" /></span>
       </button>
     </div>
-    <Sidebar state={state} />
+    <Sidebar state={showSidebar} setState={() => {
+      if (typeof window !== 'undefined' && window.innerWidth < 768) setShowSidebar(false);
+    }} />
   </>;
 };
 
