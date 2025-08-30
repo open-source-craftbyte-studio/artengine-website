@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import GitHubIcon from '@mui/icons-material/GitHub';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import SunnyIcon from '@mui/icons-material/Sunny';
 import MoonIcon from '@mui/icons-material/DarkMode';
@@ -27,12 +26,13 @@ const Panel = () => {
       <div className="hidden md:flex justify-center items-center">
         <SearchInput />
       </div>
-      <div className="border-[var(--light-accent)] dark:border-[var(--dark-accent)] flex gap-2 border-x-1 px-4 h-[22px]">
+      <div className="border-[var(--light-accent)] dark:border-[var(--dark-accent)] flex gap-2 border-x-1 pr-3 h-[22px]">
         <a
           href="https://gitlab.com/radziuDev"
           target="_blank"
-          className="text-[#000000] hover:text-[#00000090] text-[20px] flex items-center justify-center cursor-pointer duration-300">
-          <GitHubIcon fontSize="inherit" />
+          className="text-[#000000] hover:opacity-80 text-[20px] flex items-center justify-center cursor-pointer duration-300"
+        >
+          <Image src="/gitlab.svg" alt="gitlab" width={40} height={40} />
         </a>
         <a
           href="https://www.linkedin.com/in/rmazurczak/"
