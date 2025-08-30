@@ -32,7 +32,7 @@ html {
 }
 
 ::-webkit-scrollbar {
-    width: 1px;
+    width: 0px;
 }
 
 ::-webkit-scrollbar-track {
@@ -40,7 +40,7 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-    background: transparent;
+    background: #00000040;
 }
 
 ::-webkit-scrollbar-thumb:hover {
