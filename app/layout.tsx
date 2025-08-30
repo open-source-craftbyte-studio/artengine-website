@@ -20,7 +20,7 @@ export default function RootLayout({
 }>) {
   return <html lang="en" suppressHydrationWarning>
     <body className={`${font.className} antialiased bg-[var(--light)] dark:bg-[var(--dark)]`}>
-      <ThemeProvider enableSystem={true} defaultTheme="system">
+      <ThemeProvider enableSystem={true} defaultTheme="dark">
         <div className="flex justify-center items-center">
           <Panel />
           <Page>{children}</Page>

@@ -5,7 +5,8 @@ import Image from "next/image";
 import GitHubIcon from '@mui/icons-material/GitHub';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import SunnyIcon from '@mui/icons-material/Sunny';
-import Menu from '@mui/icons-material/Menu';
+import MoonIcon from '@mui/icons-material/DarkMode';
+import Menu from '@mui/icons-material/MenuOpen';
 import SearchInput from "@/components/SearchInput";
 import Sidebar from "@/components/Sidebar";
 import { useTheme } from "next-themes";
@@ -24,19 +25,27 @@ const Panel = () => {
       </div>
       <div className="flex-1"/>
       <SearchInput />
-      <div className="border-[var(--light-accent)] dark:border-[var(--dark-accent)] flex gap-2 border-x-1  px-4 h-[22px]">
-        <button className="text-[20px] flex items-center justify-center">
+      <div className="border-[var(--light-accent)] dark:border-[var(--dark-accent)] flex gap-2 border-x-1 px-4 h-[22px]">
+        <a
+          href="https://gitlab.com/radziuDev"
+          target="_blank"
+          className="text-[#000000] hover:text-[#00000090] text-[20px] flex items-center justify-center cursor-pointer duration-300">
           <GitHubIcon fontSize="inherit" />
-        </button>
-        <button className="text-[25px] flex items-center justify-center">
+        </a>
+        <a
+          href="https://www.linkedin.com/in/rmazurczak/"
+          target="_blank"
+          className="text-[#0077B5] hover:text-[#0067A5] text-[25px] flex items-center justify-center cursor-pointer duration-300"
+        >
           <LinkedInIcon fontSize="inherit" />
-        </button>
+        </a>
       </div>
       <button
-        className="hover:text-[var(--light-accent)] dark:hover:text-[var(--dark-accent)] text-[22px] h-[20px] flex items-center justify-center  cursor-pointer duration-300"
+        className="hover:text-[var(--light-accent)] dark:hover:text-[var(--dark-accent)] text-amber-400 text-[22px] h-[20px] flex items-center justify-center  cursor-pointer duration-300"
         onClick={() => theme == "dark"? setTheme('light'): setTheme("dark")
       }>
-        <SunnyIcon fontSize="inherit" />
+        <span className="hidden dark:block"><SunnyIcon fontSize="inherit" /></span>
+        <span className="block dark:hidden"><MoonIcon fontSize="inherit" /></span>
       </button>
     </div>
     <Sidebar state={state} />

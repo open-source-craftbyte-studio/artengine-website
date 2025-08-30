@@ -139,7 +139,7 @@ const NavItemComponent = ({ item, level }: { item: NavItem; level: number }) => 
         </Link>
       ) : (
         <div
-          className={`hover:bg-[var(--light)] dark:hover:bg-[var(--dark)]  flex items-center px-4 py-3 transition-colors cursor-pointer text-[18px]`}
+          className={`hover:bg-[var(--light)] dark:hover:bg-[var(--dark)] flex items-center px-4 py-3 transition-colors cursor-pointer text-[18px]`}
           style={{ paddingLeft: `${level * 16 + 32}px` }}
           onClick={toggleOpen}
         >
