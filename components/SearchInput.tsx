@@ -23,11 +23,11 @@ const SearchInput = () => {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search..."
-          className="w-full px-4 pl-7 border-0 focus:outline-none focus:ring-transparent border-b-1 border-[#555] placeholder-[#555]"
+          className="border-[var(--light-accent)] dark:border-[var(--dark-accent)] placeholder-[var(--light-accent)] dark:placeholder-[var(--dark-accent)] w-full px-4 pl-7 border-0 focus:outline-none focus:ring-transparent border-b-1"
         />
 
         <button type="submit" className="absolute left-2 mt-[-3px] cursor-pointer text-[15px]">
-          <SearchIcon className="text-[#555]" fontSize={"inherit"}/>
+          <SearchIcon className="text-[var(--light-accent)] dark:text-[var(--dark-accent)]" fontSize={"inherit"}/>
         </button>
       </div>
     </form>

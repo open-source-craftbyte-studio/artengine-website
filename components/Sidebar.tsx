@@ -97,8 +97,8 @@ const navItems = [
 
 const Sidebar = ({ state }: { state: Boolean }) => {
   return (<>
-    <div className={`h-screen w-80 left-0 fixed top-10 bg-[#111111] text-white flex flex-col scroll-custom duration-175 ${state ? 'ml-0' : 'ml-[-20rem]'}`}>
-      <div className="p-4 border-b-2 border-[#555] flex justify-center items-center pr-10">
+    <div className={`bg-[var(--lighter)] dark:bg-[var(--darker)] h-screen w-80 left-0 fixed top-10 flex flex-col scroll-custom duration-175 ${state ? 'ml-0' : 'ml-[-20rem]'}`}>
+      <div className="border-[var(--light-accent)] dark:border-[var(--dark-accent)] p-4 border-b-2  flex justify-center items-center pr-10">
         <Image src="/logo.png" alt="ArtEngine" width={100} height={100} />
         <div className="flex text-[30px] ml-[-40px] mt-10 text-shadow">ArtEngine</div>
       </div>
@@ -130,7 +130,7 @@ const NavItemComponent = ({ item, level }: { item: NavItem; level: number }) => 
       {item.path ? (
         <Link href={item.path}>
           <div
-            className={`flex items-center px-4 py-3 hover:bg-[#171717] transition-colors cursor-pointer text-[18px]`}
+            className={`hover:bg-[var(--light)] dark:hover:bg-[var(--dark)] flex items-center px-4 py-3 transition-colors cursor-pointer text-[18px]`}
             style={{ paddingLeft: `${level * 16 + 32}px` }}
             onClick={toggleOpen}
           >
@@ -139,7 +139,7 @@ const NavItemComponent = ({ item, level }: { item: NavItem; level: number }) => 
         </Link>
       ) : (
         <div
-          className={`flex items-center px-4 py-3 hover:bg-[#171717] transition-colors cursor-pointer text-[18px]`}
+          className={`hover:bg-[var(--light)] dark:hover:bg-[var(--dark)]  flex items-center px-4 py-3 transition-colors cursor-pointer text-[18px]`}
           style={{ paddingLeft: `${level * 16 + 32}px` }}
           onClick={toggleOpen}
         >
@@ -148,7 +148,7 @@ const NavItemComponent = ({ item, level }: { item: NavItem; level: number }) => 
       )}
 
       {hasChildren && isOpen && (
-        <ul className="bg-[#17171790]">
+        <ul className="bg-[#00000020]">
           {item.children!.map((child, index) => (
             <NavItemComponent key={index} item={child} level={level + 1} />
           ))}

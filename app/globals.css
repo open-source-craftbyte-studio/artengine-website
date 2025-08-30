@@ -1,18 +1,19 @@
 @import "tailwindcss";
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 :root {
-  --background: #171717;
-  --foreground: #ffffff;
-}
+    --dark: #171717;
+    --darker: #111111;
+    --dark-accent: #555555;
 
-body {
-  background: var(--background);
-  color: var(--foreground);
+    --light: #f5efe6;
+    --lighter: #fcf8f2;
+    --light-accent: #b5a5a4;
 }
 
 .text-shadow {
-    -webkit-text-stroke: 1px #111111;
-    paint-order: stroke fill;
+    color: white;
+    text-shadow: -1px 1px 4px #111111;
 }
 
 .scroll-custom {
